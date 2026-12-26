@@ -1,0 +1,104 @@
+{
+  "settings": {
+    "_note_paths": "空欄なら自動検出。検出に失敗したときだけフルパスを書く（\\ は \\\\ と書く）",
+    "steamPath": "",
+    "cs2Path": "",
+    "videoCfgPath": "",
+    "_note_account": "空欄なら自動（Steam にログイン中のアカウント → 1つだけならそれ → 複数なら初回に選択して account.txt に保存）。固定したいときは userdata のフォルダ名（数字）を書く",
+    "steamAccountId": "",
+
+    "_note_map": "Angel氏の CS2 FPS BENCHMARK DUST2。Ancient版は 3472126051。workshopMap はWorkshopフォルダ内のマップ名（Dust2版は benchmark_mainmap）",
+    "workshopId": "3240880604",
+    "workshopMap": "de_dust2",
+    "_note_launch": "map_workshop <WorkshopID> <マップ> = そのマップ上でWorkshopのカスタムゲームを起動。空にすると workshopId / workshopMap から作る",
+    "mapLaunchArgs": "+game_type 3 +game_mode 0 +sv_game_mode_flags 16 +map_workshop 3240880604 de_dust2",
+    "extraLaunchArgs": "-novid",
+
+    "_note_capture": "vprof = マップが出す Avg/P1 をそのまま使う / presentmon = ベンチ開始の captureDelaySec 秒後から captureDurationSec 秒間を PresentMon で計測し、フレームタイムから 1%/0.2%/0.1% を計算（CapFrameX と同じパーセンタイル方式）",
+    "captureMode": "presentmon",
+    "_note_presentMon": "空欄なら自動検出（tools フォルダ → CapFrameX の同梱版 → PATH）。2.x のみ対応",
+    "presentMonPath": "",
+    "captureDelaySec": 6,
+    "captureDurationSec": 108,
+    "keepFrametimes": true,
+    "_note_keepCsv": "PresentMon の元CSVは計測後に削除する。残したい列があれば書く（例: [\"CPUStartTime\", \"FrameTime\", \"GPUBusy\", \"DisplayLatency\"]）→ logs の .pm.min.csv",
+    "keepCsvColumns": ["CPUStartTime", "FrameTime", "CPUBusy", "GPUBusy", "DisplayLatency", "DisplayedTime", "PresentMode", "AllowsTearing"],
+
+    "_note_telemetry": "計測と同じ区間で GPU（nvidia-smi。NVIDIA 以外の GPU では自動で省略）・CPU・他プロセスのCPU使用率を記録。bgCpuWarnPct = 他のプロセスがCPU全体のこの%以上を使っていたら警告",
+    "telemetry": true,
+    "telemetryIntervalSec": 0.5,
+    "gpuIndex": 0,
+    "bgCpuWarnPct": 3,
+
+    "_note_capframex": "true にすると、各回を CapFrameX で開ける CSV でも書き出す。フォルダを空欄にすると results の中の capframex に入る",
+    "capFrameXExport": false,
+    "capFrameXExportDir": "",
+
+    "runsPerProfile": 3,
+    "warmupRuns": 1,
+    "_note_retry": "ベンチが計測区間（captureDelaySec + captureDurationSec）より先に終わった回や、結果が取れなかった回を何回までやり直すか",
+    "maxRetries": 2,
+    "timeoutSec": 420,
+    "cooldownSec": 15,
+    "estimatedRunSec": 160,
+
+    "_note_score": "p1 = 1% low 優先（推奨） / avg = 平均FPS優先。minGainPct 未満の差は誤差扱い",
+    "scoreMetric": "p1",
+    "minGainPct": 3,
+    "_note_drift": "周ごとの baseline の最大と最小の差がこの%以上なら警告",
+    "baselineDriftWarnPct": 5,
+
+    "_note_locked": "ここにあるキーは絶対に変更しない。Reflex はFPSでは評価できない、Dynamic Shadows は視認性に関わるのでデフォルトでロック",
+    "lockedKeys": [
+      "setting.defaultres",
+      "setting.defaultresheight",
+      "setting.aspectratiomode",
+      "setting.fullscreen",
+      "setting.mat_vsync",
+      "setting.r_low_latency",
+      "setting.videocfg_dynamic_shadows"
+    ]
+  },
+
+  "_note_groups": "CS2Bench.bat の画面で設定ごとに「自動で試す」か、値を選んで固定する単位。options は選べる値。自動にしたグループは options の値を全部試す（-Allow）。FSR は解像度が変わるので無効だけを候補にしている。res（解像度）は 幅x高さ なら一覧にない値も指定できる。画面ではモニターが対応する解像度だけ出す",
+  "groups": [
+    {"id": "res", "name": "解像度", "keys": ["setting.defaultres", "setting.defaultresheight", "setting.aspectratiomode"], "options": [{"id": "1024x768", "label": "1024×768 (4:3)", "set": {"setting.defaultres": "1024", "setting.defaultresheight": "768", "setting.aspectratiomode": "0"}}, {"id": "1280x960", "label": "1280×960 (4:3)", "set": {"setting.defaultres": "1280", "setting.defaultresheight": "960", "setting.aspectratiomode": "0"}}, {"id": "1440x1080", "label": "1440×1080 (4:3)", "set": {"setting.defaultres": "1440", "setting.defaultresheight": "1080", "setting.aspectratiomode": "0"}}, {"id": "1280x1024", "label": "1280×1024 (5:4)", "set": {"setting.defaultres": "1280", "setting.defaultresheight": "1024", "setting.aspectratiomode": "0"}}, {"id": "1680x1050", "label": "1680×1050 (16:10)", "set": {"setting.defaultres": "1680", "setting.defaultresheight": "1050", "setting.aspectratiomode": "2"}}, {"id": "1920x1080", "label": "1920×1080 (16:9)", "set": {"setting.defaultres": "1920", "setting.defaultresheight": "1080", "setting.aspectratiomode": "1"}}, {"id": "2560x1440", "label": "2560×1440 (16:9)", "set": {"setting.defaultres": "2560", "setting.defaultresheight": "1440", "setting.aspectratiomode": "1"}}]},
+    {"id": "aa", "name": "アンチエイリアス", "keys": ["setting.msaa_samples", "setting.r_csgo_cmaa_enable"], "options": [{"id": "off", "label": "なし", "set": {"setting.msaa_samples": "0", "setting.r_csgo_cmaa_enable": "0"}}, {"id": "cmaa2", "label": "CMAA2", "set": {"setting.msaa_samples": "0", "setting.r_csgo_cmaa_enable": "1"}}, {"id": "msaa2x", "label": "MSAA 2x", "set": {"setting.msaa_samples": "2", "setting.r_csgo_cmaa_enable": "0"}}, {"id": "msaa4x", "label": "MSAA 4x", "set": {"setting.msaa_samples": "4", "setting.r_csgo_cmaa_enable": "0"}}, {"id": "msaa8x", "label": "MSAA 8x", "set": {"setting.msaa_samples": "8", "setting.r_csgo_cmaa_enable": "0"}}]},
+    {"id": "shadow", "name": "影の品質", "keys": ["setting.videocfg_shadow_quality"], "options": [{"id": "low", "label": "低", "set": {"setting.videocfg_shadow_quality": "0"}}, {"id": "medium", "label": "中", "set": {"setting.videocfg_shadow_quality": "1"}}, {"id": "high", "label": "高", "set": {"setting.videocfg_shadow_quality": "2"}}, {"id": "veryhigh", "label": "最高", "set": {"setting.videocfg_shadow_quality": "3"}}]},
+    {"id": "texture", "name": "テクスチャ詳細", "keys": ["setting.videocfg_texture_detail"], "options": [{"id": "low", "label": "低", "set": {"setting.videocfg_texture_detail": "0"}}, {"id": "medium", "label": "中", "set": {"setting.videocfg_texture_detail": "1"}}, {"id": "high", "label": "高", "set": {"setting.videocfg_texture_detail": "2"}}]},
+    {"id": "texfilter", "name": "テクスチャフィルタリング", "keys": ["setting.r_texturefilteringquality"], "options": [{"id": "bilinear", "label": "バイリニア", "set": {"setting.r_texturefilteringquality": "0"}}, {"id": "trilinear", "label": "トライリニア", "set": {"setting.r_texturefilteringquality": "1"}}, {"id": "af2x", "label": "異方性2x", "set": {"setting.r_texturefilteringquality": "2"}}, {"id": "af4x", "label": "異方性4x", "set": {"setting.r_texturefilteringquality": "3"}}, {"id": "af8x", "label": "異方性8x", "set": {"setting.r_texturefilteringquality": "4"}}, {"id": "af16x", "label": "異方性16x", "set": {"setting.r_texturefilteringquality": "5"}}]},
+    {"id": "shader", "name": "シェーダー詳細", "keys": ["setting.shaderquality"], "options": [{"id": "low", "label": "低", "set": {"setting.shaderquality": "0"}}, {"id": "high", "label": "高", "set": {"setting.shaderquality": "1"}}]},
+    {"id": "particle", "name": "パーティクル詳細", "keys": ["setting.videocfg_particle_detail"], "options": [{"id": "low", "label": "低", "set": {"setting.videocfg_particle_detail": "0"}}, {"id": "medium", "label": "中", "set": {"setting.videocfg_particle_detail": "1"}}, {"id": "high", "label": "高", "set": {"setting.videocfg_particle_detail": "2"}}, {"id": "veryhigh", "label": "最高", "set": {"setting.videocfg_particle_detail": "3"}}]},
+    {"id": "ao", "name": "アンビエントオクルージョン", "keys": ["setting.videocfg_ao_detail"], "options": [{"id": "off", "label": "無効", "set": {"setting.videocfg_ao_detail": "0"}}, {"id": "medium", "label": "中", "set": {"setting.videocfg_ao_detail": "1"}}, {"id": "high", "label": "高", "set": {"setting.videocfg_ao_detail": "2"}}]},
+    {"id": "hdr", "name": "HDR", "keys": ["setting.videocfg_hdr_detail"], "options": [{"id": "performance", "label": "パフォーマンス", "set": {"setting.videocfg_hdr_detail": "3"}}, {"id": "quality", "label": "品質", "set": {"setting.videocfg_hdr_detail": "-1"}}]},
+    {"id": "fsr", "name": "FidelityFX Super Resolution", "keys": ["setting.videocfg_fsr_detail"], "options": [{"id": "off", "label": "無効", "set": {"setting.videocfg_fsr_detail": "0"}}]}
+  ],
+
+  "variants": [
+    { "name": "aa_off",             "set": { "setting.msaa_samples": "0", "setting.r_csgo_cmaa_enable": "0" } },
+    { "name": "aa_cmaa2",           "set": { "setting.msaa_samples": "0", "setting.r_csgo_cmaa_enable": "1" } },
+    { "name": "aa_msaa2x",          "set": { "setting.msaa_samples": "2", "setting.r_csgo_cmaa_enable": "0" } },
+    { "name": "aa_msaa4x",          "set": { "setting.msaa_samples": "4", "setting.r_csgo_cmaa_enable": "0" } },
+    { "name": "aa_msaa8x",          "set": { "setting.msaa_samples": "8", "setting.r_csgo_cmaa_enable": "0" } },
+    { "name": "shadow_low",         "set": { "setting.videocfg_shadow_quality": "0" } },
+    { "name": "shadow_medium",      "set": { "setting.videocfg_shadow_quality": "1" } },
+    { "name": "shadow_high",        "set": { "setting.videocfg_shadow_quality": "2" } },
+    { "name": "shadow_veryhigh",    "set": { "setting.videocfg_shadow_quality": "3" } },
+    { "name": "texture_low",        "set": { "setting.videocfg_texture_detail": "0" } },
+    { "name": "texfilter_bilinear", "set": { "setting.r_texturefilteringquality": "0" } },
+    { "name": "shader_low",         "set": { "setting.shaderquality": "0" } },
+    { "name": "particle_low",       "set": { "setting.videocfg_particle_detail": "0" } },
+    { "name": "ao_off",             "set": { "setting.videocfg_ao_detail": "0" } },
+    { "name": "hdr_performance",    "set": { "setting.videocfg_hdr_detail": "3" } },
+    { "name": "fsr_off",            "set": { "setting.videocfg_fsr_detail": "0" } },
+
+    { "name": "texture_medium",      "set": { "setting.videocfg_texture_detail": "1" } },
+    { "name": "texture_high",        "set": { "setting.videocfg_texture_detail": "2" } },
+    { "name": "texfilter_trilinear", "set": { "setting.r_texturefilteringquality": "1" } },
+    { "name": "texfilter_af16x",     "set": { "setting.r_texturefilteringquality": "5" } },
+    { "name": "shader_high",         "set": { "setting.shaderquality": "1" } },
+    { "name": "particle_medium",     "set": { "setting.videocfg_particle_detail": "1" } },
+    { "name": "ao_medium",           "set": { "setting.videocfg_ao_detail": "1" } },
+    { "name": "hdr_quality",         "set": { "setting.videocfg_hdr_detail": "-1" } }
+  ]
+}

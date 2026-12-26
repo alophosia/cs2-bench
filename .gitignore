@@ -1,0 +1,14 @@
+# 計測データ・個人の設定（Steam ID や PC 情報が入るので公開しない）
+results/
+baseline/
+history/
+account.txt
+gui-settings.json
+running.lock
+running.smi
+capframex/
+*.log
+
+# PresentMon の実行ファイルは Release の zip にだけ入れる（Setup が無ければ自動でダウンロード）
+tools/*.exe
+tools/*.download
